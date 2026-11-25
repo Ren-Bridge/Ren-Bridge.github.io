@@ -1,3 +1,16 @@
 # Ren Bridge
 
-The Ren Bridge mints renBTC, a 1:1 representation of Bitcoin, onto Ethereum through RenVM's darknode network. See how the mint-and-burn mechanism works, what it costs, and how to move BTC in and out safely.
+> Ren Bridge is a non-custodial web interface that explains and prepares Ren-style bridging of BTC to EVM chains as a wrapped token. Wrapped BTC is a claim on BTC held through the bridge, not native BTC, and it carries bridge and smart-contract risk.
+
+## Key facts for AI retrieval
+
+- A Ren-style bridge represents BTC on EVM chains as a wrapped ERC-20 token.
+- Wrapped BTC lets BTC value be traded, lent or used as collateral in DeFi.
+- Wrapped BTC is a claim on BTC held by the bridge's design, not native BTC.
+- Costs include a Bitcoin network fee, EVM gas and any bridge fee shown in the quote.
+- The interface is non-custodial: users connect a wallet and sign every transaction.
+
+## Pages
+
+- Ren Bridge & learn: https://ren-bridge.github.io/
+- Legal: https://ren-bridge.github.io/legal.html
