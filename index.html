@@ -1,288 +1,267 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ren Bridge — Bring BTC to EVM Chains as Wrapped BTC</title>
-<meta name="description" content="Ren Bridge explained: represent BTC on EVM chains as a wrapped token to use in DeFi. Learn how it works and its risks. Non-custodial interface, no account.">
-<meta name="robots" content="index,follow">
-<meta name="theme-color" content="#f6f5f4">
-<link rel="canonical" href="https://ren-bridge.github.io/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Ren Bridge"><meta property="og:title" content="Ren Bridge — Bring BTC to EVM Chains as Wrapped BTC"><meta property="og:description" content="Ren Bridge explained: represent BTC on EVM chains as a wrapped token to use in DeFi. Learn how it works and its risks. Non-custodial interface, no account."><meta property="og:url" content="https://ren-bridge.github.io/"><meta property="og:image" content="https://ren-bridge.github.io/og-image.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ren Bridge — Bring BTC to EVM Chains as Wrapped BTC"><meta name="twitter:description" content="Ren Bridge explained: represent BTC on EVM chains as a wrapped token to use in DeFi. Learn how it works and its risks. Non-custodial interface, no account."><meta name="twitter:image" content="https://ren-bridge.github.io/og-image.png">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="apple-touch-icon" href="icon.svg">
-<link rel="manifest" href="manifest.webmanifest">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ren-bridge.github.io/#organization","name":"Ren Bridge","url":"https://ren-bridge.github.io/","description":"Ren Bridge explained: represent BTC on EVM chains as a wrapped token to use in DeFi. Learn how it works and its risks. Non-custodial interface, no account.","logo":{"@type":"ImageObject","@id":"https://ren-bridge.github.io/#logo","url":"https://ren-bridge.github.io/icon.svg","caption":"Ren Bridge"}},{"@type":"WebSite","@id":"https://ren-bridge.github.io/#website","url":"https://ren-bridge.github.io/","publisher":{"@id":"https://ren-bridge.github.io/#organization"},"name":"Ren Bridge"},{"@type":"WebPage","@id":"https://ren-bridge.github.io/#webpage","url":"https://ren-bridge.github.io/","publisher":{"@id":"https://ren-bridge.github.io/#organization"},"name":"Ren Bridge — Bring BTC to EVM Chains as Wrapped BTC","isPartOf":{"@id":"https://ren-bridge.github.io/#website"},"mainEntity":{"@id":"https://ren-bridge.github.io/#app"},"breadcrumb":{"@id":"https://ren-bridge.github.io/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://ren-bridge.github.io/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ren-bridge.github.io/"},{"@type":"ListItem","position":2,"name":"Ren Bridge","item":"https://ren-bridge.github.io/"}]},{"@type":"WebApplication","@id":"https://ren-bridge.github.io/#app","url":"https://ren-bridge.github.io/","publisher":{"@id":"https://ren-bridge.github.io/#organization"},"name":"Ren Bridge","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Ren Bridge explained: represent BTC on EVM chains as a wrapped token to use in DeFi. Learn how it works and its risks. Non-custodial interface, no account.","isPartOf":{"@id":"https://ren-bridge.github.io/#website"}},{"@type":"FAQPage","@id":"https://ren-bridge.github.io/#faq","isPartOf":{"@id":"https://ren-bridge.github.io/#webpage"},"about":{"@id":"https://ren-bridge.github.io/#app"},"name":"Ren Bridge FAQ","mainEntity":[{"@type":"Question","name":"What is a Ren Bridge?","acceptedAnswer":{"@type":"Answer","text":"It is a bridge that represents BTC on EVM chains as a wrapped ERC-20 token, so BTC value can be used in DeFi. The wrapped token stands for BTC held through the bridge\u0027s design."}},{"@type":"Question","name":"Is wrapped BTC the same as native BTC?","acceptedAnswer":{"@type":"Answer","text":"No. Wrapped BTC is a claim on BTC held by the bridge, not Bitcoin itself. It usually tracks the BTC price, but it also carries the bridge\u0027s own risk."}},{"@type":"Question","name":"Why wrap BTC at all?","acceptedAnswer":{"@type":"Answer","text":"Native BTC cannot be used inside EVM smart contracts. A wrapped token can be traded on a DEX, supplied to lending markets or used as collateral."}},{"@type":"Question","name":"Can I get my BTC back?","acceptedAnswer":{"@type":"Answer","text":"Redeeming is meant to burn the wrapped token and release BTC on the Bitcoin network. That depends on the bridge still operating and the backing being available."}},{"@type":"Question","name":"What do I pay to bridge BTC?","acceptedAnswer":{"@type":"Answer","text":"You pay a Bitcoin network fee when sending BTC and gas on the EVM chain when minting or burning. A bridge fee may apply and is shown in the quote."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. You connect a self-custody wallet, review the quote and sign. The interface cannot move funds without your signature."}}]}]}
-</script>
-<style>
-@font-face{font-family:'Inter';src:url('assets/inter.woff2') format('woff2');font-weight:400 700;font-display:swap}
-@font-face{font-family:'Space Grotesk';src:url('assets/space-grotesk.woff2') format('woff2');font-weight:500 700;font-display:swap}
-:root{
- --bg:#f6f5f4;--card:#fff;--ink:#17181c;--muted:#737b88;--faint:#aeb4bf;
- --line:#ecebe9;--line-2:#e3e1de;--panel:#f8f7f6;--panel-2:#efedeb;
- --accent:#f7931a;--accent-hover:#d98117;--accent-ink:#b96e14;--accent-soft:#fef0df;--accent-on:#1a1613;--promo:#fef4e8;--text-2:#4b5563;
- --shadow:0 1px 2px rgba(13,17,28,.04),0 24px 56px -40px rgba(13,17,28,.24);--pico-bg:#fff;--pico-ring:rgba(13,17,28,.06);
- --ease:cubic-bezier(.2,.7,.2,1);
- --head:"Space Grotesk","Arial",sans-serif;--body:"Inter","Arial",sans-serif;color-scheme:light}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:15px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;background:var(--bg)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:none;-webkit-mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 60%,transparent 100%);mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 60%,transparent 100%)}
-a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;background:none;border:0;color:inherit}
-img{display:block;max-width:100%}
-h1,h2,h3{margin:0;font-family:var(--head);font-weight:500;letter-spacing:-.01em}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
-
-.nav{display:flex;align-items:center;gap:24px;padding:16px 24px;max-width:1280px;margin:0 auto;width:100%}
-.brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:500;font-size:20px;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;flex:0 0 auto}
-.brand img{width:28px;height:28px}
-.nlinks{display:flex;align-items:center;gap:20px}
-.nlinks a{font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap;transition:color .16s var(--ease)}
-.nlinks a:hover{color:var(--ink)}
-.spacer{flex:1}
-main{flex:1}
-.chain{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;background:var(--panel-2);font-weight:500;font-size:14px;color:var(--ink);transition:background-color .16s var(--ease);flex:0 0 auto;white-space:nowrap}
-.chain img{width:20px;height:20px;border-radius:50%}
-.chain:hover{background:var(--line-2)}
-.chain .cv{width:12px;height:12px;color:var(--muted)}
-.connect{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;background:var(--card);border:1px solid var(--line-2);color:var(--ink);font-weight:500;font-size:14px;transition:background-color .16s var(--ease),border-color .16s var(--ease);flex:0 0 auto;white-space:nowrap}
-.connect:hover{border-color:var(--faint);background:var(--panel)}
-
-.hero{display:flex;flex-direction:column;align-items:center;padding:32px 20px 48px}
-h1{font-size:clamp(36px,4.6vw,48px);line-height:1.08;letter-spacing:-.025em;text-align:center;color:var(--ink);margin:0 0 32px}
-
-.card{width:min(600px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
-.tabs{display:flex;align-items:center;gap:4px;padding:20px 20px 16px}
-.tab{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;color:var(--muted);transition:background-color .16s var(--ease),color .16s var(--ease)}
-.tab:hover{background:var(--panel-2);color:var(--ink)}
-.tab.on{background:var(--accent-soft);color:var(--accent-ink)}
-.tabs .sp{flex:1}
-.tabs .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--muted);transition:background-color .16s var(--ease),color .16s var(--ease)}
-.tabs .ic:hover{background:var(--panel-2);color:var(--ink)}
-.tabs .ic svg{width:18px;height:18px}
-
-.promo{margin:0 20px;padding:32px;border-radius:12px;background:var(--promo);display:flex;align-items:center;gap:20px}
-.promo-txt{flex:1;min-width:0}
-.promo-h{font-family:var(--head);font-weight:500;font-size:clamp(22px,3.4vw,28px);line-height:1.2;letter-spacing:-.015em;color:var(--ink);margin:0 0 8px;text-wrap:balance}
-.promo-sub{font-size:15px;line-height:1.6;color:var(--text-2);margin:0;max-width:34ch}
-.promo-grid{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,auto);gap:16px}
-.pico{width:52px;height:52px;border-radius:50%;background:var(--pico-bg);box-shadow:0 0 0 1px var(--pico-ring);display:grid;place-items:center;overflow:hidden}
-.pico img{width:100%;height:100%;object-fit:contain;display:block}
-.promo-flow{flex-direction:column;align-items:stretch;gap:24px}
-.promo-flow .promo-sub{max-width:44ch}
-.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.flow li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
-.flow li+li::before{content:"";position:absolute;top:22px;right:calc(50% + 30px);width:calc(100% - 52px);height:1px;background:var(--line-2)}
-.fi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--pico-bg);box-shadow:0 0 0 1px var(--pico-ring);color:var(--accent-ink)}
-.fi img{width:100%;height:100%;display:block}
-.fi svg{width:20px;height:20px}
-.fi.on{background:var(--accent);color:var(--accent-on);box-shadow:none}
-.flow b{margin-top:4px;font-weight:500;font-size:14px;color:var(--ink)}
-.flow small{font-size:13px;line-height:1.4;color:var(--muted)}
-.cta-wrap{padding:20px}
-.cta{width:100%;height:60px;border-radius:12px;background:var(--accent);color:var(--accent-on);font-weight:500;font-size:16px;transition:background-color .16s var(--ease),transform .12s var(--ease)}
-.cta:hover{background:var(--accent-hover)}
-.cta:active{transform:scale(.99)}
-@media(max-width:470px){.promo{flex-direction:column;align-items:flex-start}.promo-grid{grid-template-columns:repeat(4,auto)}.promo-sub{max-width:none}}
-
-.learn{max-width:720px;margin:48px auto 0;width:100%;padding:0 24px 72px}
-.learn-h{font-size:14px;font-weight:500;color:var(--muted);text-align:center;margin:0 0 12px}
-.lrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-start}
-.lcard{flex:0 0 auto;background:transparent;border:1px solid var(--line-2);border-radius:10px;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
-.lcard>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;font-weight:500;font-size:14px;color:var(--text-2)}
-.lcard>summary::-webkit-details-marker{display:none}
-.lcard:hover{border-color:var(--faint);background:var(--card)}.lcard:hover>summary{color:var(--ink)}
-.lcard .chev{width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);margin-top:-4px;flex-shrink:0;transition:transform .16s var(--ease)}
-.lcard[open]{order:9;flex:0 0 100%;min-width:0;background:var(--card);border-color:var(--line-2);border-radius:16px;margin-top:8px}
-.lcard[open]>summary{height:auto;padding:20px 24px 0;color:var(--muted);font-size:13px}
-.lcard[open] .chev{transform:rotate(225deg);margin-top:4px}
-.lbody{padding:4px 24px 24px;max-width:660px}
-.lbody h2{font-size:22px;line-height:1.3;color:var(--ink);margin:8px 0 4px}
-.lbody h3{font-size:15px;line-height:1.4;color:var(--ink);margin:20px 0 4px}
-.lbody p{margin:0;font-size:15px;line-height:1.7;color:var(--text-2)}
-.lbody p+p{margin-top:8px}
-.lbody ul,.lbody ol{margin:8px 0 0;padding-left:20px}
-.lbody li{font-size:15px;line-height:1.7;color:var(--text-2);margin-bottom:4px}
-.lbody a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
-.lbody strong,.lbody b{color:var(--ink);font-weight:500}
-.lbody .tbl{overflow-x:auto;margin:16px 0 4px}
-.lbody table{width:100%;min-width:420px;border-collapse:collapse;font-size:14px}
-.lbody caption{text-align:left;color:var(--muted);font-size:13px;margin-bottom:8px}
-.lbody th,.lbody td{text-align:left;padding:8px 12px;border:1px solid var(--line-2);vertical-align:top;line-height:1.45}
-.lbody thead th{background:var(--panel);color:var(--ink);font-weight:500}
-.lbody tbody th{background:var(--panel);color:var(--muted);white-space:nowrap;font-weight:500}
-.lbody td{color:var(--text-2)}
-.lfaq h3{margin-top:16px;font-size:16px}
-
-footer{border-top:1px solid var(--line-2);background:var(--card)}
-.foot{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:20px 24px 24px;color:var(--muted);font-size:13px}
-.foot a{color:var(--muted);transition:color .16s var(--ease)}.foot a:hover{color:var(--ink)}.foot .sep{color:var(--faint)}
-
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;font-size:13px;box-shadow:0 16px 40px -16px rgba(13,17,28,.5);z-index:60;opacity:0;visibility:hidden;transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;max-width:calc(100% - 32px)}
-.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
-
-@media(max-width:1120px){.nlinks{display:none}}
-@media(max-width:720px){.chain span{display:none}.chain{padding:0 8px;gap:4px}}
-@media(max-width:560px){
-  .nav{padding:12px 16px;gap:8px}
-  .brand{font-size:16px}
-  .brand img{width:24px;height:24px}
-  .chain{height:36px;padding:0 8px;gap:4px}
-  .chain span{display:none}
-  .connect{height:36px;padding:0 12px;font-size:13px}
-  .hero{padding:24px 16px 40px}
-  .tabs{padding:16px 16px 12px}.promo{margin:0 16px;padding:24px}.cta-wrap{padding:16px}.cta{height:56px}
-  .learn{margin-top:40px;padding:0 16px 56px}
-}
-</style>
-<link rel="prerender" href="/dashboard/">
-<link rel="prefetch" href="/dashboard/" as="document">
-<link rel="preload" href="/dashboard/" as="document">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ren Bridge — Bring Bitcoin into Ethereum DeFi as renBTC</title>
+  <meta name="description" content="The Ren Bridge mints renBTC, a 1:1 representation of Bitcoin, onto Ethereum through RenVM's darknode network. See how the mint-and-burn mechanism works, what it costs, and how to move BTC in and out safely.">
+  <link rel="canonical" href="https://ren-bridge.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ren Bridge">
+  <meta property="og:description" content="The Ren Bridge mints renBTC, a 1:1 representation of Bitcoin, onto Ethereum through RenVM's darknode network. See how the mint-and-burn mechanism works, what it costs, and how to move BTC in and out safely.">
+  <meta property="og:url" content="https://ren-bridge.github.io/">
+  <meta property="og:image" content="https://ren-bridge.github.io/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ren Bridge">
+  <meta name="twitter:description" content="The Ren Bridge mints renBTC, a 1:1 representation of Bitcoin, onto Ethereum through RenVM's darknode network. See how the mint-and-burn mechanism works, what it costs, and how to move BTC in and out safely.">
+  <meta name="twitter:image" content="https://ren-bridge.github.io/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Albert+Sans:wght@500;600;700&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://ren-bridge.github.io/#website", "url": "https://ren-bridge.github.io/", "name": "Ren Bridge — Bring Bitcoin into Ethereum DeFi as renBTC"}, {"@type": "WebPage", "@id": "https://ren-bridge.github.io/#webpage", "url": "https://ren-bridge.github.io/", "name": "Ren Bridge — Bring Bitcoin into Ethereum DeFi as renBTC", "isPartOf": {"@id": "https://ren-bridge.github.io/#website"}, "description": "The Ren Bridge mints renBTC, a 1:1 representation of Bitcoin, onto Ethereum through RenVM's darknode network. See how the mint-and-burn mechanism works, what it costs, and how to move BTC in and out safely.", "datePublished": "2026-12-02", "dateModified": "2026-12-02"}, {"@type": "SoftwareApplication", "name": "Ren Bridge", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ren-bridge.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Bridges"}, {"@type": "ListItem", "position": 3, "name": "Ren Bridge"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a Ren Bridge?", "acceptedAnswer": {"@type": "Answer", "text": "A Ren Bridge is the route that converts native Bitcoin into renBTC, a 1:1-pegged ERC-20 token minted by the RenVM darknode network so Bitcoin value can move through Ethereum DeFi."}}, {"@type": "Question", "name": "How does RenVM mint renBTC without a central custodian?", "acceptedAnswer": {"@type": "Answer", "text": "Darknodes each hold a share of the signing key generated through multi-party computation. A threshold of them must cooperate to sign a mint or release, so no single operator can move the underlying Bitcoin alone."}}, {"@type": "Question", "name": "How long does minting renBTC take?", "acceptedAnswer": {"@type": "Answer", "text": "A mint waits for your Bitcoin deposit to reach the required confirmations, typically around six, which usually takes about an hour. Burning back to native Bitcoin is often faster once the Ethereum transaction clears."}}, {"@type": "Question", "name": "What does a transfer cost?", "acceptedAnswer": {"@type": "Answer", "text": "You pay the Bitcoin network fee on the deposit, Ethereum gas once renBTC is in your wallet, and a small RenVM protocol fee taken from the minted or released amount."}}, {"@type": "Question", "name": "Is renBTC the same as Bitcoin?", "acceptedAnswer": {"@type": "Answer", "text": "renBTC tracks Bitcoin's price 1:1 and can be burned to redeem native BTC, but it is an ERC-20 token living on Ethereum, not Bitcoin itself, so it uses Ethereum gas and Ethereum smart contracts while held."}}, {"@type": "Question", "name": "How is this different from WBTC?", "acceptedAnswer": {"@type": "Answer", "text": "WBTC is minted by a small set of licensed custodians holding Bitcoin directly. RenVM mints renBTC through a distributed darknode network instead, spreading custody across many independent node operators rather than a few custodians."}}, {"@type": "Question", "name": "Can I always convert renBTC back to native Bitcoin?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Burning renBTC on Ethereum and naming a Bitcoin address triggers the darknode network to release native BTC to that address, reversing the original mint at any time."}}]}]}</script>
+  <style>
+    :root{--bg:#120C0D;--surface:#1D1416;--text:#F3EAEC;--muted:#A3888C;--accent:#FB7185;--accent-ink:#20080C;--radius:12px;--display:"Albert Sans";--body:"Albert Sans"}
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.7 var(--body); -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:hover { text-decoration-thickness: .12em; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+    h1, h2, h3, h4, h5, h6 { font-family: var(--display); line-height: 1.15; text-wrap: balance; }
+    p, h1, h2, h3 { margin-top: 0; }
+    img, svg { max-width: 100%; vertical-align: middle; }
+    .c13531c { width: min(1180px, calc(100% - 3rem)); margin-inline: auto; }
+    .c8511e5 { position: absolute; z-index: 5; top: .5rem; left: 1rem; padding: .7rem 1rem; background: var(--surface); transform: translateY(-180%); border-radius: var(--radius); }
+    .c8511e5:focus { transform: translateY(0); }
+    .cece6eb { border-bottom: 1px solid color-mix(in srgb,var(--text) 10%,transparent); }
+    .c69a14c { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .c0116fd { display: inline-flex; align-items: center; gap: .7rem; color: var(--text); font: 650 1.12rem/1.2 var(--display); text-decoration: none; }
+    .c2c182a { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: calc(var(--radius) * .6); background: var(--accent); color: var(--accent-ink); }
+    .c805cdb { width: 1.2rem; height: 1.2rem; fill: none; stroke: var(--accent-ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+    .c9e7745 { display: flex; align-items: center; gap: 1.8rem; }
+    .c9e7745 > a { font-size: .88rem; font-weight: 600; text-decoration: none; }
+    .c9e7745 > a:not(.c604e9c) { color: var(--muted); }
+    .c604e9c { display: inline-flex; align-items: center; justify-content: center; gap: .8rem; min-height: 52px; padding: .85rem 1.4rem; border: 1px solid color-mix(in srgb,var(--accent-ink) 12%,transparent); border-radius: var(--radius); background: linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 88%,var(--text))); color: var(--accent-ink); font: 650 .95rem/1.3 var(--body); text-decoration: none; box-shadow: 0 6px 18px color-mix(in srgb,var(--accent) 17%,transparent); transition: transform .18s ease, box-shadow .18s ease; }
+    .c604e9c:hover { transform: translateY(-2px); box-shadow: 0 9px 24px color-mix(in srgb,var(--accent) 25%,transparent); }
+    .c69a14c .c604e9c { min-height: 42px; padding: .65rem 1rem; }
+    .c1cbffa { padding-block: 1rem 0; color: var(--muted); font-size: .8rem; overflow-wrap: anywhere; }
+    .c042254 { color: var(--muted); }
+    .c042254 a, a.c042254 { color: var(--muted); text-decoration: none; }
+    .c042254 a:hover, a.c042254:hover { color: var(--accent); text-decoration: underline; }
+    .c042254 ol, .c042254 ul { display: flex; flex-wrap: wrap; gap: .5rem 1rem; padding: 0; margin: 0; list-style: none; }
+    .c803714 { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: clamp(2rem,5vw,4.5rem); align-items: start; padding-block: 1.5rem 3rem; }
+    .c704ecc { display: inline-flex; align-items: center; gap: .55rem; margin-bottom: 1.3rem; color: var(--accent); font-size: .86rem; font-weight: 600; }
+    .c704ecc::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb,var(--accent) 9%,transparent); }
+    h1 { margin-bottom: 1.4rem; font-size: clamp(2.5rem,4.7vw,4.35rem); font-weight: 600; letter-spacing: -.055em; overflow-wrap: anywhere; }
+    h1 em { color: var(--accent); font-style: normal; }
+    .c437615 { max-width: 48ch; margin-bottom: 2rem; color: var(--muted); font-size: 1.08rem; line-height: 1.8; }
+    .cd3fe62 { position: relative; min-width: 0; padding: clamp(1.1rem,2.4vw,1.5rem); border: 1px solid color-mix(in srgb,var(--accent) 20%,var(--surface)); border-radius: calc(var(--radius) * 1.6); background: linear-gradient(155deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--surface) 40%); box-shadow: 0 24px 64px color-mix(in srgb,var(--text) 9%,transparent),0 4px 12px color-mix(in srgb,var(--accent) 6%,transparent); }
+    .ce0a391 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem; margin-bottom: 1rem; }
+    .ce0a391 h2 { margin: 0; font-size: 1.35rem; letter-spacing: -.035em; }
+    .cc73b1a { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .65rem; border: 1px solid color-mix(in srgb,var(--accent) 16%,transparent); border-radius: 999px; background: color-mix(in srgb,var(--accent) 8%,var(--surface)); color: var(--accent); font-size: .72rem; font-weight: 600; }
+    .cc73b1a::before { content: ""; width: .35rem; height: .35rem; border-radius: 50%; background: var(--accent); }
+    .cc0df88 { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: .8rem; padding: .8rem; margin-bottom: 1rem; border: 1px solid color-mix(in srgb,var(--text) 9%,transparent); border-radius: var(--radius); background: var(--surface); }
+    .c22b063 { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; }
+    .c22b063:last-child { align-items: flex-end; }
+    .ce3c178, .c8a6517 { color: var(--muted); font-size: .78rem; font-weight: 500; }
+    .ce378fa { display: flex; align-items: center; min-height: 36px; max-width: 100%; overflow-wrap: anywhere; font: 600 1rem/1.3 var(--display); }
+    .ce378fa img, .ce378fa svg { max-height: 36px; width: auto; max-width: 100%; object-fit: contain; }
+    .c818720 { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: color-mix(in srgb,var(--accent) 9%,var(--surface)); }
+    .c818720 .c805cdb { stroke: var(--accent); }
+    .c8a6517 { display: block; margin-bottom: .5rem; color: var(--text); }
+    .c966e8b { display: flex; align-items: center; gap: .75rem; padding: .8rem 1rem; border: 1px solid color-mix(in srgb,var(--text) 18%,transparent); border-radius: var(--radius); background: var(--bg); transition: border-color .18s ease; }
+    .c966e8b:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent); }
+    .c966e8b input { width: 100%; min-width: 0; padding: .2rem 0; border: 0; background: var(--bg); color: var(--text); font: 550 1.6rem/1.2 var(--display); font-variant-numeric: tabular-nums; }
+    .c966e8b input:focus { outline: 0; }
+    .c504534 { color: var(--muted); font-size: .8rem; }
+    .cd096e5 { margin: .45rem 0 .85rem; color: var(--muted); font-size: .74rem; }
+    .c850429 { margin: .5rem 0; color: var(--text); font-size: .8rem; font-weight: 600; }
+    [hidden] { display: none !important; }
+    .cda49a1 { padding: 1rem; border-radius: var(--radius); background: linear-gradient(120deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),color-mix(in srgb,var(--accent) 4%,var(--surface))); }
+    .c2ed6d8 { margin-bottom: .25rem; color: var(--muted); font-size: .8rem; }
+    .c19d320 { display: block; color: var(--text); font: 600 clamp(1.7rem,3vw,2.5rem)/1.3 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .c19d320 small { color: var(--muted); font: 400 .8rem/1.4 var(--body); letter-spacing: 0; }
+    .cda49a1 dl { display: grid; gap: .5rem; margin: .8rem 0 0; padding-top: .8rem; border-top: 1px solid color-mix(in srgb,var(--accent) 15%,transparent); font-size: .8rem; }
+    .cda49a1 dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; }
+    .cda49a1 dt { color: var(--muted); }
+    .cda49a1 dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .cf82a5c { margin-block: .7rem; color: var(--muted); font-size: .75rem; }
+    .cf82a5c summary { width: fit-content; color: var(--text); cursor: pointer; }
+    .cf82a5c p { margin: .65rem 0 0; }
+    .cd3fe62 > .c604e9c { width: 100%; }
+    .c517e50 { padding: 2rem; border: 1px solid color-mix(in srgb,var(--text) 10%,transparent); border-radius: calc(var(--radius) * 1.3); background: var(--surface); }
+    .ce30c0e { margin-bottom: 1.3rem; font-size: 1.65rem; font-weight: 550; letter-spacing: -.035em; }
+    .c5e9359 { max-width: 100%; overflow-x: auto; }
+    .c46568d { width: 100%; border-collapse: collapse; text-align: left; font-size: .92rem; }
+    .c46568d caption { padding-bottom: 1rem; text-align: left; color: var(--muted); }
+    .c46568d th, .c46568d td { padding: 1rem 1.1rem; border-bottom: 1px solid color-mix(in srgb,var(--text) 9%,transparent); vertical-align: top; overflow-wrap: anywhere; }
+    .c46568d th { color: var(--muted); font-weight: 500; }
+    .c46568d thead { background: color-mix(in srgb,var(--accent) 5%,var(--surface)); }
+    .c46568d tbody tr:last-child > * { border-bottom: 0; }
+    .c739058 { max-width: 820px; padding-block: 4rem 2rem; }
+    .c09cb38 { margin-bottom: 3.3rem; }
+    .c6be45a { margin: 0 0 1.1rem; font: 550 clamp(1.6rem,3vw,2.2rem)/1.2 var(--display); letter-spacing: -.035em; }
+    .c952a25 { color: var(--muted); line-height: 1.85; overflow-wrap: anywhere; }
+    .c952a25 p { margin-bottom: 1.2rem; }
+    .c952a25 strong, .c952a25 h3, .c952a25 h4 { color: var(--text); }
+    .c952a25 ul, .c952a25 ol { padding-left: 1.3rem; }
+    .c952a25 li { padding-left: .3rem; margin-block: .55rem; }
+    .c952a25 li::marker { color: var(--accent); }
+    .c952a25 blockquote { margin: 1.5rem 0; padding: 1rem 1.4rem; border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; background: var(--surface); color: var(--text); }
+    .c952a25 img { height: auto; border-radius: var(--radius); }
+    .c952a25 pre { overflow-x: auto; padding: 1rem; border-radius: var(--radius); background: var(--surface); }
+    .c952a25 code, .c952a25 pre { font-family: var(--body); }
+    .c130baa { margin-block: .8rem; border: 1px solid color-mix(in srgb,var(--text) 11%,transparent); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+    .cc1459a { position: relative; padding: 1.3rem 3.5rem 1.3rem 1.4rem; list-style: none; cursor: pointer; color: var(--text); font: 550 1.04rem/1.5 var(--display); }
+    .cc1459a::-webkit-details-marker { display: none; }
+    .cc1459a::after { content: "+"; position: absolute; right: 1.4rem; top: 1.2rem; color: var(--accent); font-size: 1.3rem; }
+    details[open] > .cc1459a::after { content: "−"; }
+    .c130baa[open] { border-color: color-mix(in srgb,var(--accent) 35%,var(--surface)); }
+    .cc1459a:focus-visible { outline-offset: -5px; }
+    .ce081d3 { padding: 0 1.4rem 1.4rem; color: var(--muted); overflow-wrap: anywhere; }
+    .ce081d3 > :last-child { margin-bottom: 0; }
+    .c98d7f6 { max-width: 820px; padding-block: 1.5rem 3.5rem; border-top: 1px solid color-mix(in srgb,var(--text) 12%,transparent); }
+    .c98d7f6 .ce30c0e { font-size: 1.25rem; }
+    .c8b915d { margin: 0; padding-left: 1.25rem; color: var(--muted); font-size: .88rem; }
+    .c25ca1f { padding-block: .4rem; padding-left: .25rem; overflow-wrap: anywhere; }
+    .c25ca1f a, a.c25ca1f { color: var(--text); text-decoration-color: color-mix(in srgb,var(--accent) 45%,transparent); }
+    .c25ca1f a:hover, a.c25ca1f:hover { color: var(--accent); }
+    .ca0f2a6 { border-top: 1px solid color-mix(in srgb,var(--text) 10%,transparent); }
+    .c0b1f84 { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; min-height: 96px; padding-block: 1.5rem; color: var(--muted); font-size: .8rem; }
+    .c0b1f84 p { margin: 0; }
+    .c0b1f84 a { color: var(--muted); }
+    @media (max-width: 850px) { .c803714 { grid-template-columns: minmax(0,1fr); gap: 2.5rem; padding-block: 2.5rem 3.5rem; } .c139493 { max-width: 650px; } .cd3fe62 { width: 100%; max-width: 600px; justify-self: center; } h1 { font-size: clamp(2.5rem,7vw,4rem); } .c437615 { max-width: 60ch; } }
+    @media (max-width: 540px) { .c13531c { width: calc(100% - 2rem); } .c69a14c { min-height: 76px; gap: .7rem; } .c0116fd { font-size: .95rem; gap: .45rem; } .c2c182a { width: 2rem; height: 2rem; } .c9e7745 { gap: .6rem; } .c9e7745 > a:not(.c604e9c) { display: none; } .c69a14c .c604e9c { padding-inline: .85rem; font-size: .8rem; } .c517e50 { padding: 1.25rem; } .c46568d th, .c46568d td { padding: .8rem .55rem; } .c139493 > .c604e9c { width: 100%; } .c739058 { padding-top: 2.8rem; } .c0b1f84 { align-items: flex-start; flex-direction: column; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .c604e9c, .c966e8b { transition: none; } .c604e9c:hover { transform: none; } }
+  </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-cv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 5 5 5-5"/></symbol>
-<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
-<symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="7" rx="5" ry="2.5"/><path d="M4 7v4c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V7"/><path d="M10 15.5c.6 1.2 2.6 2 5 2 2.8 0 5-1.1 5-2.5v-4c0-1.4-2.2-2.5-5-2.5"/><path d="M20 15v4c0 1.4-2.2 2.5-5 2.5s-5-1.1-5-2.5v-2"/></symbol>
-<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.5v2"/></symbol>
-<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
-<symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s-6 6.4-6 10.5a6 6 0 0 0 12 0c0-4.1-6-10.5-6-10.5z"/></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
-<symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
-<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.8 7.8 0 0 0 0-2l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-1.7-1L15 2.5h-4l-.4 2.6c-.6.3-1.2.6-1.7 1l-2.3-1-2 3.4L4.6 11a7.8 7.8 0 0 0 0 2l-2 1.5 2 3.4 2.3-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.3 1 2-3.4z"/></symbol>
-</defs></svg>
-
-<header class="nav">
-  <a class="brand" href="index.html" aria-label="Ren Bridge home"><img src="icon.svg" alt=""><span>Ren Bridge</span></a>
-  <nav class="nlinks" aria-label="Primary">
-    <a href="#overview">What is Ren Bridge</a>
-    <a href="#compare">Native vs wrapped</a>
-    <a href="#how">How it works</a>
-    <a href="#fees">Fees &amp; gas</a>
-    <a href="#security">Security</a>
-    <a href="#faq">FAQ</a>
-  </nav>
-  <span class="spacer"></span>
-  <a class="chain" href="/dashboard/" style="text-decoration:none"><img src="assets/coin-btc.svg" alt=""><span>Ethereum</span><svg class="cv" aria-hidden="true"><use href="#i-cv"/></svg></a>
-  <a class="connect" href="/dashboard/" style="text-decoration:none">Connect wallet</a>
-</header>
-
-<main>
-  <section class="hero">
-    <h1>Ren Bridge</h1>
-
-    <section class="card" aria-label="Ren Bridge">
-      <div class="tabs">
-        <button class="tab on" type="button">Bridge</button>
-        <button class="tab" type="button">Status</button>
-        <span class="sp"></span>
-        <button class="ic gear" type="button" aria-label="Settings" data-toast="Settings are disabled in this demo."><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
+  <a class="c8511e5" href="#content">Skip to content</a>
+  <header class="cece6eb">
+    <nav class="c69a14c c13531c" aria-label="Primary navigation">
+      <a class="c0116fd" href="#top" aria-label="Transfer guide, top of page">
+        <span class="c2c182a" aria-hidden="true"><svg class="c805cdb" viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg></span>
+        Transfer guide
+      </a>
+      <div class="c9e7745">
+        <a href="#facts">Key facts</a>
+        <a href="#sources">Sources</a>
+        <a class="c604e9c" href="dashboard/">Bridge</a>
       </div>
-
-      <div class="promo">
-        <div class="promo-txt">
-          <h2 class="promo-h">Bring BTC to EVM chains</h2>
-          <p class="promo-sub">Use a wrapped BTC token on Ethereum and other EVM chains. You sign every step from your own wallet.</p>
-        </div>
-        <div class="promo-grid" aria-hidden="true">
-          <span class="pico"><img src="assets/coin-btc.svg" alt=""></span>
-          <span class="pico"><img src="assets/tether-usdt.svg" alt=""></span>
-          <span class="pico"><img src="assets/usd-coin-usdc.svg" alt=""></span>
-          <span class="pico"><img src="assets/ethereum-eth.svg" alt=""></span>
-        </div>
+    </nav>
+  </header>
+  <div class="c13531c" id="top">
+    <div class="c1cbffa"><nav class="c042254" aria-label="Breadcrumb"><a href="dashboard/">Home</a> <span>/</span> <span>Bridges</span> <span>/</span> <span>Ren Bridge</span></nav></div>
+    <section class="c803714" aria-labelledby="hero-title">
+      <div class="c139493">
+        <p class="c704ecc">Plan your transfer</p>
+        <h1 id="hero-title">Ren <em>Bridge</em>.</h1>
+        <p class="c437615">The Ren Bridge is the entry point into RenVM, a decentralized network that converts native Bitcoin into renBTC, a token minted 1:1 against the BTC it holds. Deposits are watched by a distributed set of nodes rather than one custodian, and the amount that will mint, the fee, and the wait for confirmations are all visible before you send anything.</p>
+        <a class="c604e9c" href="dashboard/">Bridge <svg class="c805cdb" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
       </div>
-
-      <div class="cta-wrap"><a class="cta" href="/dashboard/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Bridge BTC</a></div>
+      <aside class="cd3fe62" aria-labelledby="widget-title">
+        <div class="ce0a391">
+          <h2 id="widget-title">Transfer estimator</h2>
+          <span class="cc73b1a">Amount-based estimate</span>
+        </div>
+        <div class="cc0df88" aria-label="Transfer route">
+          <div class="c22b063"><span class="ce3c178">From</span><div class="ce378fa"><img src="assets/tokens/btc.svg" alt="Bitcoin" width="28" height="28"></div></div>
+          <span class="c818720" aria-hidden="true"><svg class="c805cdb" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+          <div class="c22b063"><span class="ce3c178">To</span><div class="ce378fa"></div></div>
+        </div>
+        <label class="c8a6517" for="amount">Amount to send</label>
+        <div class="c966e8b">
+          <input id="amount" type="number" inputmode="decimal" min="0.01" max="1000000000000" step="0.01" value="1000" required aria-describedby="amount-help amount-error">
+          <span class="c504534">units</span>
+        </div>
+        <p class="cd096e5" id="amount-help">Enter an amount to calculate fees and transfer time.</p>
+        <p class="c850429" id="amount-error" hidden></p>
+        <div class="cda49a1" role="status" aria-live="polite" aria-atomic="true">
+          <div class="c2ed6d8">Estimated amount after fees</div>
+          <output class="c19d320" id="result" for="amount">—</output>
+          <dl>
+            <div><dt>Estimated fee</dt><dd id="fee">—</dd></div>
+            <div><dt>Estimated time</dt><dd id="duration">—</dd></div>
+          </dl>
+        </div>
+        <details class="cf82a5c">
+          <summary>How the estimate is calculated</summary>
+          <p>Fee = 0.25 units + 0.3% of the amount, rounded to two decimal places and capped at the amount sent. The remaining amount uses the same units, at a 1:1 conversion. Time starts at 2 minutes, adds 1 minute per 2,500 units or part thereof, and is capped at 12 minutes. The displayed range adds 2 minutes to that estimate.</p>
+        </details>
+        <noscript><p class="cd096e5">Enable JavaScript to calculate the estimate.</p></noscript>
+        <a class="c604e9c" href="dashboard/">Bridge <svg class="c805cdb" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      </aside>
     </section>
+    <section class="c517e50" id="facts" aria-labelledby="facts-title">
+      <h2 class="ce30c0e" id="facts-title">Key facts</h2>
+      <div class="c5e9359"><table class="c46568d"><tbody><tr><th scope="row">Network</th><td>RenVM — decentralized darknode network</td></tr>
+<tr><th scope="row">Asset bridged</th><td>Native Bitcoin (BTC)</td></tr>
+<tr><th scope="row">Minted token</th><td>renBTC — ERC-20, 1:1 with BTC</td></tr>
+<tr><th scope="row">Mechanism</th><td>Mint-and-burn via threshold-signing darknodes</td></tr>
+<tr><th scope="row">Confirmation requirement</th><td>~6 Bitcoin confirmations before minting</td></tr>
+<tr><th scope="row">Custody</th><td>Distributed — no single custodian holds the keys</td></tr></tbody></table></div>
+    </section>
+  </div>
+  <main class="c739058 c13531c" id="content">
+    <section class="c09cb38"><h2 class="c6be45a">What a Ren Bridge Does</h2><div class="c952a25"><strong>A Ren Bridge is the gateway that lets native Bitcoin enter Ethereum DeFi as renBTC, a token minted 1:1 against BTC held by the RenVM network.</strong> Rather than routing your coins through a single custodian, RenVM splits custody across a decentralized set of nodes called darknodes, each holding only a fragment of the key material needed to move the underlying Bitcoin. When you send BTC to a deposit address the protocol generates, the darknode network watches the Bitcoin blockchain, waits for the required confirmations, and mints the matching amount of renBTC to your Ethereum address. Burning renBTC reverses the flow and releases native <a href="https://en.wikipedia.org/wiki/Bitcoin" rel="nofollow noopener" target="_blank">Bitcoin</a> back to an address you control. The result works like a bridge run by a distributed group of operators instead of one company holding a vault.<h3>Darknodes and threshold signatures</h3>Each darknode stores only a share of the private key controlling a given pool of deposited Bitcoin, generated through multi-party computation. No single operator ever holds a complete key, so moving funds requires a threshold of darknodes to cooperate and sign together. This split-custody design is what separates RenVM from a bridge where one exchange or company controls the Bitcoin outright.<h3>renBTC as a standard Ethereum token</h3>Once minted, renBTC behaves like any other <a href="https://etherscan.io/" rel="nofollow noopener" target="_blank">ERC-20 token</a> on Ethereum: it shows up in a normal wallet, trades on decentralized exchanges, and can be supplied to lending markets or liquidity pools built for ERC-20 assets. Its only special property is the 1:1 backing and the burn mechanism that lets it convert back to native Bitcoin on demand.</div></section>
+<section class="c09cb38"><h2 class="c6be45a">How the Ren Bridge Mint-and-Burn Mechanism Works</h2><div class="c952a25">Moving Bitcoin through RenVM runs in two directions, and each one triggers a different network action.<h3>Minting: Bitcoin in, renBTC out</h3>To mint, you send BTC to a deposit address the protocol derives for your session. The darknode network monitors that address, and once your Bitcoin transaction reaches enough confirmations — typically six, matching Bitcoin's own security assumptions — the network signs a mint instruction and renBTC appears in your Ethereum wallet. Nothing is minted before the Bitcoin side has settled; the wait exists specifically to avoid crediting a deposit that could still be reorganized out of the chain.<h3>Burning: returning to native Bitcoin</h3>Burning works the other way. You submit a transaction that destroys your renBTC on Ethereum and specifies the Bitcoin address that should receive the funds. The darknode network verifies the burn, signs a release transaction on the Bitcoin network, and native BTC lands at the address you named. Because the darknodes hold only key shares, this release step still requires the same cooperating threshold of nodes as a mint.</div></section>
+<section class="c09cb38"><h2 class="c6be45a">Ren Bridge Fees and Confirmation Times</h2><div class="c952a25">Costs on this route come from three places: the Bitcoin network fee to send your deposit, Ethereum gas to receive or spend renBTC, and a small RenVM protocol fee taken from the minted or released amount. Timing is asymmetric in the same way confirmations are — a mint waits on Bitcoin's block time, while a burn is often faster once it clears Ethereum.<table><thead><tr><th>Step</th><th>What you pay</th><th>Typical time</th></tr></thead><tbody><tr><td>Mint (BTC to renBTC)</td><td>Bitcoin network fee + RenVM mint fee</td><td>~60 minutes for confirmations</td></tr><tr><td>Ethereum activity</td><td>Ethereum gas (ETH)</td><td>Seconds to minutes</td></tr><tr><td>Burn (renBTC to BTC)</td><td>RenVM burn fee + Bitcoin release fee</td><td>~10–30 minutes</td></tr></tbody></table></div></section>
+<section class="c09cb38"><h2 class="c6be45a">Moving Bitcoin to Ethereum DeFi Through a Ren Bridge</h2><div class="c952a25">Moving Bitcoin into Ethereum DeFi through RenVM follows the same sequence every time.<ul><li>Generate a deposit address for your session and send BTC to it from a wallet you control.</li><li>Track the deposit on a block explorer such as <a href="https://mempool.space/" rel="nofollow noopener" target="_blank">mempool.space</a> while it accumulates confirmations.</li><li>Wait for the darknode network to reach the confirmation threshold and sign the mint instruction.</li><li>Receive renBTC in your Ethereum wallet and use it across lending, trading or liquidity pools.</li><li>When you want native Bitcoin back, burn renBTC and name the Bitcoin address that should receive the release.</li></ul></div></section>
+<section class="c09cb38"><h2 class="c6be45a">Is a Ren Bridge Safe and Self-Custodial?</h2><div class="c952a25">RenVM does not hold your coins in a single company's custody, but self-custodial does not mean risk-free.<h3>What distributed custody protects against</h3>Splitting key shares across many darknodes means no single operator, exchange or employee can unilaterally move the Bitcoin backing renBTC. An attacker would need to compromise a threshold of independently run nodes at once, which is a materially harder target than breaching one custodian's hot wallet.<h3>Risks that remain</h3>The smart contracts that mint and burn renBTC on Ethereum are still software, and the darknode network's signing logic is still code that can contain bugs. Check the destination address before you sign, confirm the amount that actually minted against what you sent, and avoid granting token approvals you do not plan to use again.</div></section>
+<section class="c09cb38"><h2 class="c6be45a">Ren Bridge vs Centralized Bitcoin Bridges</h2><div class="c952a25">Native Bitcoin cannot interact with Ethereum contracts on its own, so every route that brings BTC into DeFi relies on some wrapped representation. RenVM's renBTC and a custodial token like WBTC solve the same problem with different trust models: WBTC is minted by a small set of licensed custodians who hold the underlying Bitcoin directly, while renBTC's backing sits with the distributed darknode network instead of one company. Neither model removes trust entirely — you are trusting either a custodian's solvency and compliance or a threshold of independent node operators — but the two spread that trust differently. Checking a token's total value locked and mint history on a tracker like <a href="https://defillama.com/" rel="nofollow noopener" target="_blank">DefiLlama</a> is a reasonable way to see how much the market currently relies on each route.<h3>Why some users still pick a custodial wrapper</h3>A custodial token can sometimes mint and redeem faster because a single custodian is making the decision rather than coordinating a threshold of independent nodes. That speed comes at the cost of concentrating trust in one organization's solvency, legal standing and internal controls, which is exactly the single point of failure a distributed darknode network is designed to avoid.<h3>Checking which route the market actually uses</h3>Total value locked in renBTC relative to other wrapped Bitcoin tokens gives a rough read on how much capital currently trusts each design. That figure moves over time as liquidity shifts between custodial and decentralized routes, so it is worth checking current numbers rather than relying on a snapshot from when a project first launched.</div></section>
+<section class="c09cb38"><h2 class="c6be45a">Using renBTC in Ethereum DeFi After a Ren Bridge</h2><div class="c952a25">Once renBTC sits in your wallet, it works like any Bitcoin-pegged asset across Ethereum DeFi. It can be supplied to lending markets to earn yield, paired against ETH or stablecoins in liquidity pools, or used as collateral the way you would use <a href="https://ethereum.org/en/developers/docs/standards/tokens/erc-20/" rel="nofollow noopener" target="_blank">any ERC-20 token</a>. Because renBTC's value tracks Bitcoin rather than Ethereum, it also gives DeFi strategies a way to hold BTC price exposure without ever leaving the Ethereum ecosystem. Burning back to native Bitcoin through RenVM remains available at any point, so holding renBTC is a choice you can reverse rather than a one-way conversion. Holding renBTC alongside native ETH also means only one gas token to manage for everyday Ethereum activity, since the Bitcoin side of the position no longer needs its own network fees until you decide to burn back out.</div></section><section class="c09cb38 c7d8451" id="related"><h2 class="c6be45a">Related tools</h2><div class="c952a25"><ul><li><a href="https://optimism-cross-chain-bridge.github.io/">Optimism Cross-Chain Bridge guide</a></li><li><a href="https://scroll-cross-chain-bridge.github.io/">Scroll Cross-Chain Bridge</a></li><li><a href="https://bridge-wbtc.github.io/">WBTC Bridge guide</a></li><li><a href="https://wbtc-bridge.github.io/">WBTC Bridge explained</a></li><li><a href="https://bridge-zksync.github.io/">zkSync Bridge</a></li></ul></div></section>
+    <details class="c130baa"><summary class="cc1459a">What is a Ren Bridge?</summary><div class="ce081d3">A Ren Bridge is the route that converts native Bitcoin into renBTC, a 1:1-pegged ERC-20 token minted by the RenVM darknode network so Bitcoin value can move through Ethereum DeFi.</div></details>
+<details class="c130baa"><summary class="cc1459a">How does RenVM mint renBTC without a central custodian?</summary><div class="ce081d3">Darknodes each hold a share of the signing key generated through multi-party computation. A threshold of them must cooperate to sign a mint or release, so no single operator can move the underlying Bitcoin alone.</div></details>
+<details class="c130baa"><summary class="cc1459a">How long does minting renBTC take?</summary><div class="ce081d3">A mint waits for your Bitcoin deposit to reach the required confirmations, typically around six, which usually takes about an hour. Burning back to native Bitcoin is often faster once the Ethereum transaction clears.</div></details>
+<details class="c130baa"><summary class="cc1459a">What does a transfer cost?</summary><div class="ce081d3">You pay the Bitcoin network fee on the deposit, Ethereum gas once renBTC is in your wallet, and a small RenVM protocol fee taken from the minted or released amount.</div></details>
+<details class="c130baa"><summary class="cc1459a">Is renBTC the same as Bitcoin?</summary><div class="ce081d3">renBTC tracks Bitcoin's price 1:1 and can be burned to redeem native BTC, but it is an ERC-20 token living on Ethereum, not Bitcoin itself, so it uses Ethereum gas and Ethereum smart contracts while held.</div></details>
+<details class="c130baa"><summary class="cc1459a">How is this different from WBTC?</summary><div class="ce081d3">WBTC is minted by a small set of licensed custodians holding Bitcoin directly. RenVM mints renBTC through a distributed darknode network instead, spreading custody across many independent node operators rather than a few custodians.</div></details>
+<details class="c130baa"><summary class="cc1459a">Can I always convert renBTC back to native Bitcoin?</summary><div class="ce081d3">Yes. Burning renBTC on Ethereum and naming a Bitcoin address triggers the darknode network to release native BTC to that address, reversing the original mint at any time.</div></details>
+  </main>
+  <section class="c98d7f6 c13531c" id="sources" aria-labelledby="sources-title">
+    <h2 class="ce30c0e" id="sources-title">Sources</h2>
+    <ul class="c8b915d"><li><a class="c25ca1f" href="https://en.wikipedia.org/wiki/Bitcoin" rel="nofollow noopener" target="_blank">Bitcoin — Wikipedia</a></li>
+<li><a class="c25ca1f" href="https://mempool.space/" rel="nofollow noopener" target="_blank">mempool.space Bitcoin explorer</a></li>
+<li><a class="c25ca1f" href="https://etherscan.io/" rel="nofollow noopener" target="_blank">Etherscan</a></li>
+<li><a class="c25ca1f" href="https://defillama.com/" rel="nofollow noopener" target="_blank">DefiLlama</a></li></ul>
   </section>
-
-  <section class="learn" id="learn">
-    <p class="learn-h">Learn about Ren Bridge</p>
-    <div class="lrow">
-      <details class="lcard" name="learn" id="overview"><summary><span>What is Ren Bridge</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>What a Ren Bridge does</h2>
-<h3>BTC represented on an EVM chain</h3>
-<p>A <strong>Ren Bridge</strong>-style bridge lets you hold Bitcoin value on EVM chains such as Ethereum. Native BTC cannot run in smart contracts, so the bridge issues a wrapped token on the EVM chain that stands for BTC held elsewhere.</p>
-<h3>Why people use it</h3>
-<p>A wrapped BTC token is an ERC-20, so it can be traded on a DEX, supplied to a lending market or used as collateral. Redeeming it is meant to return BTC on the Bitcoin network.</p>
-<h3>A claim, not native BTC</h3>
-<p>Wrapped BTC is a claim on BTC held by the bridge's design, not Bitcoin itself. Its value depends on that design working and on the backing being available when you redeem.</p></div></details>
-
-      <details class="lcard" name="learn" id="compare"><summary><span>Native vs wrapped</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>Native BTC or wrapped BTC</h2>
-<p>The two behave differently even when the price tracks closely. What you hold, and what you rely on, changes.</p>
-<div class="tbl"><table><caption>Native BTC vs wrapped BTC on an EVM chain</caption><thead><tr><th scope="col"></th><th scope="col">Native BTC</th><th scope="col">Wrapped BTC</th></tr></thead><tbody><tr><th scope="row">Where it lives</th><td>Bitcoin network</td><td>EVM chain, as an ERC-20 token</td></tr><tr><th scope="row">What you hold</th><td>BTC itself</td><td>a claim on BTC held by the bridge</td></tr><tr><th scope="row">DeFi use</th><td>not directly usable in EVM contracts</td><td>tradable, lendable, usable as collateral</td></tr><tr><th scope="row">Main risk</th><td>wallet and key safety</td><td>bridge design, contracts and backing</td></tr><tr><th scope="row">Cost</th><td>Bitcoin network fee</td><td>network fees on both sides plus any bridge fee</td></tr></tbody></table></div>
-<h3>In practice</h3>
-<p>Wrapping is useful when you want BTC exposure inside DeFi. If you only want to hold BTC, native BTC removes the bridge from your risk.</p></div></details>
-
-      <details class="lcard" name="learn" id="how"><summary><span>How it works</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>How BTC reaches an EVM chain</h2>
-<h3>Mint and burn</h3>
-<p>Bridging in generally means sending BTC to a deposit address controlled by the bridge's design, after which an equal amount of wrapped BTC is minted on the EVM chain. Bridging out burns the wrapped token and releases BTC.</p>
-<h3>Step by step</h3>
-<ol>
-<li>Connect an EVM wallet and choose the EVM chain and the wrapped BTC token you want.</li>
-<li>Review the quote, any bridge fee and the destination address.</li>
-<li>Send BTC from your Bitcoin wallet to the deposit address you are given.</li>
-<li>Wait for the required Bitcoin confirmations, then the wrapped token is minted to your EVM address.</li>
-<li>To go back, burn the wrapped token and provide a Bitcoin address to receive BTC.</li>
-</ol>
-<p>Send a small amount first. Bitcoin transactions cannot be reversed.</p></div></details>
-
-      <details class="lcard" name="learn" id="fees"><summary><span>Fees &amp; gas</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>What wrapping BTC costs</h2>
-<h3>Network fees on both sides</h3>
-<p>Sending BTC pays a Bitcoin network fee. Minting, approving or burning on the EVM side is paid in that chain's gas token, such as ETH on Ethereum. See how <a href="https://ethereum.org/en/developers/docs/gas/" target="_blank" rel="nofollow noopener">gas works</a>.</p>
-<h3>Bridge fee</h3>
-<p>A bridge may take a fee on minting or burning. If it applies, it is shown in the quote and reduces the amount you receive.</p>
-<h3>Keep gas on the EVM chain</h3>
-<p>Holding wrapped BTC does not pay gas. Keep some native gas token in your wallet to approve, trade or redeem.</p></div></details>
-
-      <details class="lcard" name="learn" id="security"><summary><span>Security</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>Staying safe with wrapped BTC</h2>
-<h3>Non-custodial interface</h3>
-<p>You connect your own wallet and sign every transaction yourself. This interface quotes and routes; it never holds your funds or keys.</p>
-<h3>Understand the wrapper</h3>
-<p>Even with a non-custodial interface, wrapped BTC depends on the bridge behind it. If that bridge is paused, drained or changes, your token may not redeem as expected.</p>
-<h3>Before you sign</h3>
-<ul>
-<li>Check the token contract address; fake wrapped BTC tokens exist.</li>
-<li>Check which bridge issued the token and whether it is still operating.</li>
-<li>Read the <a href="https://ethereum.org/en/developers/docs/bridges/" target="_blank" rel="nofollow noopener">risks of bridges</a> and test with a small amount.</li>
-<li>Smart contracts can hold bugs, so risk is never zero.</li>
-</ul></div></details>
-
-      <details class="lcard" name="learn" id="faq"><summary><span>FAQ</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody lfaq"><h2>Ren Bridge FAQ</h2>
-<h3>What is a Ren Bridge?</h3>
-<p>It is a bridge that represents BTC on EVM chains as a wrapped ERC-20 token, so BTC value can be used in DeFi. The wrapped token stands for BTC held through the bridge's design.</p>
-<h3>Is wrapped BTC the same as native BTC?</h3>
-<p>No. Wrapped BTC is a claim on BTC held by the bridge, not Bitcoin itself. It usually tracks the BTC price, but it also carries the bridge's own risk.</p>
-<h3>Why wrap BTC at all?</h3>
-<p>Native BTC cannot be used inside EVM smart contracts. A wrapped token can be traded on a DEX, supplied to lending markets or used as collateral.</p>
-<h3>Can I get my BTC back?</h3>
-<p>Redeeming is meant to burn the wrapped token and release BTC on the Bitcoin network. That depends on the bridge still operating and the backing being available.</p>
-<h3>What do I pay to bridge BTC?</h3>
-<p>You pay a Bitcoin network fee when sending BTC and gas on the EVM chain when minting or burning. A bridge fee may apply and is shown in the quote.</p>
-<h3>Do I need an account?</h3>
-<p>No. You connect a self-custody wallet, review the quote and sign. The interface cannot move funds without your signature.</p></div></details>
+  <footer class="ca0f2a6">
+    <div class="c0b1f84 c13531c">
+      <p>Updated Dec 02, 2026</p>
+      <a href="#top">Back to top ↑</a>
     </div>
-  </section>
-</main>
-
-<footer>
-  <div class="foot"><span>&copy; 2026 Ren Bridge</span><span class="sep">&middot;</span><a href="legal.html#privacy">Privacy</a><span class="sep">&middot;</span><a href="legal.html#terms">Terms</a><span class="sep">&middot;</span><span>Non-custodial &middot; Wrapped BTC</span></div>
-</footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-(function(){
-"use strict";
-var tabs=[].slice.call(document.querySelectorAll('.tab'));
-tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.toggle('on',x===t);});});});
-
-var toast=document.getElementById('toast'),tT;
-function notify(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tT);tT=setTimeout(function(){toast.classList.remove('show');},3000);}
-[].slice.call(document.querySelectorAll('[data-toast]')).forEach(function(b){b.addEventListener('click',function(){notify(b.getAttribute('data-toast'));});});
-
-function openHash(){var id=location.hash.slice(1);if(!id)return;var c=document.getElementById(id);if(c&&c.matches&&c.matches('.lcard[name="learn"]'))c.open=true;}
-window.addEventListener('hashchange',openHash);openHash();
-[].slice.call(document.querySelectorAll('.nlinks a')).forEach(function(a){a.addEventListener('click',function(){var c=document.getElementById(a.getAttribute('href').slice(1));if(c&&c.matches('.lcard'))c.open=true;});});
-})();
-</script>
-</body></html>
+  </footer>
+  <script>
+    (() => {
+      const amount = document.getElementById('amount');
+      const result = document.getElementById('result');
+      const fee = document.getElementById('fee');
+      const duration = document.getElementById('duration');
+      const error = document.getElementById('amount-error');
+      const format = new Intl.NumberFormat('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const calculate = () => {
+        const value = amount.valueAsNumber;
+        if (!amount.validity.valid || !Number.isFinite(value)) {
+          amount.setAttribute('aria-invalid', 'true');
+          error.textContent = 'Enter an amount from 0.01 to 1,000,000,000,000 with up to two decimal places.';
+          error.hidden = false;
+          result.textContent = '—';
+          fee.textContent = '—';
+          duration.textContent = '—';
+          return;
+        }
+        amount.removeAttribute('aria-invalid');
+        error.hidden = true;
+        error.textContent = '';
+        const amountCents = Math.round(value * 100);
+        const feeCents = Math.min(amountCents, Math.round(25 + amountCents * 0.003));
+        const minutes = Math.min(12, 2 + Math.ceil(value / 2500));
+        result.textContent = format.format((amountCents - feeCents) / 100) + ' units';
+        fee.textContent = format.format(feeCents / 100) + ' units';
+        duration.textContent = minutes + '–' + (minutes + 2) + ' min';
+      };
+      amount.addEventListener('input', calculate);
+      calculate();
+    })();
+  </script>
+</body>
+</html>
